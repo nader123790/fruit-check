@@ -36,7 +36,7 @@ function initSettings() {
   let h = "<tr><th>الفاكهة</th>" + KB_COLS.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
   for (const f of FRUITS) {
     h += `<tr><td>${S.kb[f].name}</td>` + KB_COLS.map(([c]) =>
-      `<td><input type="number" inputmode="decimal" min="0" data-f="${f}" data-c="${c}" value="${S.kb[f][c]}"></td>`).join("") + "</tr>";
+      `<td><input type="number" lang="en" inputmode="decimal" min="0" data-f="${f}" data-c="${c}" value="${S.kb[f][c]}"></td>`).join("") + "</tr>";
   }
   $("kb-table").innerHTML = h;
   $("kb-table").addEventListener("input", (e) => {
