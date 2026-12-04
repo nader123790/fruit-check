@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فحص جودة الفاكهة</title>
+<meta name="description" content="صوّر فاكهة والموديل يقولك نوعها وهل هي سليمة ولا بايظة، ويقترح تبيع ولا ترمي.">
+<meta name="theme-color" content="#e07a10">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🍊 فحص جودة الفاكهة</h1>
+  <p class="sub">صوّر فاكهة واحدة، والموديل يقولك نوعها وهل هي سليمة ولا بايظة، ويقترح تعمل إيه. <b>القرار الأخير ليك انت.</b></p>
+</header>
+
+<main>
+  <section class="card" id="input-card">
+    <div class="buttons">
+      <label class="btn primary">📷 صوّر فاكهة
+        <input type="file" accept="image/*" capture="environment" id="cam" hidden>
+      </label>
+      <label class="btn">🖼️ اختار صور من الموبايل
+        <input type="file" accept="image/*" multiple id="gallery" hidden>
+      </label>
+    </div>
+    <p class="hint">صورة قريبة لفاكهة <b>واحدة</b> (تفاح، موز، جوافة، ليمون، برتقال، رمان) في نور كويس.</p>
+    <div id="model-status" class="status-line">بحمّل الموديل… (حوالي 16 ميجا، أول مرة بس)</div>
+    <div class="progress"><div id="model-bar"></div></div>
+  </section>
+
+  <section id="lot" class="card" hidden></section>
+  <section id="result" hidden></section>
+
+  <details class="card" id="settings">
+    <summary>⚙️ الإعدادات (جرّب وغيّر)</summary>
+    <div class="setting">
+      <div class="label">1) إمتى البرنامج يقول بيع أو ارمي؟</div>
+      <label>🟢 بيع لو احتمال إنها بايظة أقل من: <output id="tg-out"></output></label>
+      <input type="range" id="t-good" min="0" max="1" step="0.05">
+      <label>🔴 ارمي لو احتمال إنها بايظة أكبر من: <output id="tb-out"></output></label>
+      <input type="range" id="t-bad" min="0" max="1" step="0.05">
+      <p class="hint">🟡 لو الاحتمال ما بين الرقمين ← افحصها بإيدك. كل ما تبعّد الرقمين عن بعض، البرنامج هيطلب منك تفحص بإيدك أكتر (أأمن بس أبطأ).</p>
+      <p class="err" id="t-err" hidden>رقم «بيع» لازم يكون أصغر من رقم «ارمي».</p>
+    </div>
+    <div class="setting">
+      <div class="label">2) لازم يكون متأكد قد إيه من نوع الفاكهة؟ <output id="tf-out"></output></div>
+      <input type="range" id="t-fruit" min="0.3" max="0.95" step="0.05">
+      <p class="hint">لو البرنامج متأكد من النوع أقل من كده، هيطلب منك تتأكد من النوع بنفسك.</p>
+    </div>
+    <div class="setting">
+      <div class="label">3) 💰 جدول الأسعار (جنيه للكيلو)</div>
+      <div class="table-wrap"><table id="kb-table"></table></div>
+      <p class="hint"><b>سعر البيع:</b> سعر الكيلو وهي سليمة. <b>الخصم %:</b> هتنزّل كام في المية لو بعتها بخصم.
+        <b>التصنيع %:</b> هتاخد كام في المية من السعر لو بعتها للعصير أو المربى. <b>خسارة البايظ:</b> هتخسر قد إيه لو بعت فاكهة بايظة (فلوس ترجع + زبون يزعل).
+        <b>الرمي:</b> بيكلفك كام ترمي الكيلو.<br>⚠️ <b>الأرقام دي أمثلة افتراضية، مش أسعار سوق حقيقية.</b></p>
+      <button class="btn small" id="reset">رجّع الإعدادات الأصلية</button>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <p><b>حدود البرنامج:</b> بيعرف 6 أنواع فاكهة بس (أي حاجة تانية هيقول عليها غلط)، وبيحكم على وش واحد من فاكهة واحدة في الصورة.
+    على صور من النت ما شافهاش قبل كده: صح في النوع والحالة مع بعض حوالي 68%، وصح في «سليمة ولا بايظة» حوالي 90% (57 صورة بس، فالرقم تقريبي).
+    الأسعار افتراضية. البرنامج مساعد للقرار، مش شهادة سلامة غذاء.</p>
+  <p>🔒 الصور مش بتتبعت لأي مكان: الموديل بيشتغل جوه الموبايل نفسه.</p>
+  <p class="small">الموديل: EfficientNet-B0 (نسخة v3) · مشروع مادة DSS. الداتا: FruitNet (Meshram &amp; Patil 2022، CC BY 4.0)، Fresh and Rotten Fruits (Mendeley bdd69gyhv8، CC BY 4.0)، LemonVarities (Mendeley mygrsk3vyb، CC BY 4.0)، وخلفيات من Wikimedia Commons.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="model.js"></script>
+<script src="dss.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
